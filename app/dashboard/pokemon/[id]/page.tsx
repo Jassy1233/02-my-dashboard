@@ -8,6 +8,14 @@ type Props = {
     params: Promise<{ id: string }>
 }
 
+//Generar las páginas de los pokemons de manera automática
+export async function generateStaticParams() {
+    const static151Pokemons = Array.from({ length: 151 }).map((v, i) => `${i + 1}`);
+    return static151Pokemons.map(id => ({
+        id : id
+    }))
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
     try {
         const { id, name } = await getPokemon((await params).id)
@@ -23,6 +31,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     }
 }
 
+
+//Conseguir la información del pokemon por id
 const getPokemon = async (id: string): Promise<Pokemon> => {
 
     try {
@@ -32,19 +42,26 @@ const getPokemon = async (id: string): Promise<Pokemon> => {
 
         //Solución para capturar id inválido
 
+        //Conseguimos la información mediante la API
         const resp = await fetch(`https://pokeapi.co/api/v2/pokemon/${id}`, {
-            cache: 'force-cache',
+           // cache: 'force-cache',
+            next: {
+                revalidate: 60 * 60 * 30 * 6 //En dicho tiempo se comprobará si hay cambios en la API
+            }
         });
 
+        //Si el pokemon no existe enviamos notFound()
         if(!resp.ok){
             notFound();
         }
 
+        //Capturamos toda la información del .json generado en resp
         const pokemon = await resp.json()
         
 
         //console.log(pokemon)
 
+        //Devolvemos la información
         return pokemon;
     } catch (error) {
         notFound()

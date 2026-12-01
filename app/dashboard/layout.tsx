@@ -1,4 +1,7 @@
+import { Suspense } from "react";
 import { Sidebar } from "../components";
+import { Providers } from "../store/providers";
+
 
 
 export default function DashboardLayout({
@@ -11,7 +14,11 @@ export default function DashboardLayout({
             <div className="flex">
                 <Sidebar />
                 <div className="p-2 w-full text-slate-900">
-                    {children}
+                    <Suspense fallback={<p>Loading...</p>}>
+                        <Providers>
+                            {children}
+                        </Providers>
+                    </Suspense>
                 </div>
             </div>
         </div>
