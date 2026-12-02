@@ -2,12 +2,14 @@
 import { CartCounter } from "@/app/shopping-cart/components/CartCounter";
 import { Metadata } from "next";
 
+
 export const metadata:Metadata = {
     title: 'Counter Page',
     description: 'Un simple contador'
 }
 
 export default function CounterPage() {
+
 
 
     return (
