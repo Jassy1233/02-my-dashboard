@@ -2,21 +2,21 @@
 
 import { useAppSelector } from '@/app/store'
 import { PokemonGrid } from './PokemonGrid'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { IoHeartOutline } from 'react-icons/io5'
 
 export default function FavoritePokemons()  {
 
-    const favoritePokemons = useAppSelector(state => Object.values(state.pokemons))
-    //const [pokemons, setPokemons] = useState(favoritePokemons) //Comprobar porque no funciona (Se pretendía que se quedasen los favoritos al quitarlos y que al cambiar de página desapareciesen)
+    const favoritePokemons = useAppSelector(state => Object.values(state.pokemons.favorites))
+   // const [pokemons, setPokemons] = useState(favoritePokemons) //Comprobar porque no funciona (Se pretendía que se quedasen los favoritos al quitarlos y que al cambiar de página desapareciesen)
+    
+   // useEffect(() => {
+     // setPokemons(favoritePokemons)
+   // })
+    
     return(
-        <>
-            {
-                favoritePokemons.length === 0
-                ? <NoFavorites />
-                : <PokemonGrid pokemons={ favoritePokemons }/>
-            }
-        </>
+        <PokemonGrid pokemons={ favoritePokemons }/>
+
     )
 }
 
